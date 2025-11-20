@@ -1,0 +1,14 @@
+{
+    "max_point": 7000,
+    "zones": {
+        "Zona 1 (Repeater)": [0.015, 0.022, 0.029],
+        "Zona 2 (Base Station)": [0.010, 0.014, 0.019],
+        "Zona 3 (HT)": [0.0009, 0.0012, 0.0015]
+    },
+    "time_periods": {
+        "0–12 bulan": 0.33,
+        "13–24 bulan": 0.67,
+        ">25 bulan": 1.00
+    }
+}
+

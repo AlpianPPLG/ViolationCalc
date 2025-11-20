@@ -1,0 +1,23 @@
+[
+    {
+        "timestamp": "2025-11-20 10:16:49",
+        "zona": "Zona 1 (Repeater)",
+        "indeks": 0.015,
+        "masa_waktu": "0\u201312 bulan",
+        "persentase": 0.33,
+        "max_point": 7000,
+        "hasil": 34.65
+    },
+    {
+        "timestamp": "2025-11-20 12:34:20",
+        "nama_pelanggar": "Alpian",
+        "lokasi": "75115",
+        "zona": "Zona 1 (Repeater)",
+        "indeks": 0.029,
+        "masa_waktu": ">25 bulan",
+        "persentase": 1.0,
+        "max_point": 7000,
+        "hasil": 203.0,
+        "keterangan": "Halo Halo"
+    }
+]
