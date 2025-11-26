@@ -1,17 +1,30 @@
 {
     "max_point": 9001,
+    "auto_select_all_indices": true,
+    "kabupaten_kota": [
+        "Kabupaten Berau",
+        "Kabupaten Kutai Barat",
+        "Kabupaten Kutai Kartanegara",
+        "Kabupaten Kutai Timur",
+        "Kabupaten Mahakam Ulu",
+        "Kabupaten Paser",
+        "Kabupaten Penajam Paser Utara",
+        "Kota Balikpapan",
+        "Kota Bontang",
+        "Kota Samarinda"
+    ],
     "zones": {
-        "Zona 1 (Repeater)": [
+        "Perangkat 1 (Repeater)": [
             0.015,
             0.022,
             0.029
         ],
-        "Zona 2 (Base Station)": [
+        "Perangkat 2 (Base Station)": [
             0.01,
             0.014,
             0.019
         ],
-        "Zona 3 (HT)": [
+        "Perangkat 3 (HT)": [
             0.0009,
             0.0012,
             0.0015

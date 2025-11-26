@@ -25,7 +25,7 @@ def export_to_excel(data_list, filename=None):
 
     # Reorder columns for better readability
     column_order = [
-        'timestamp', 'nama_pelanggar', 'lokasi', 'zona',
+        'timestamp', 'nama_pelanggar', 'lokasi', 'kabupaten_kota', 'perangkat',
         'indeks', 'masa_waktu', 'persentase', 'max_point',
         'hasil', 'keterangan'
     ]
@@ -39,7 +39,8 @@ def export_to_excel(data_list, filename=None):
         'timestamp': 'Tanggal & Waktu',
         'nama_pelanggar': 'Nama Pelanggar',
         'lokasi': 'Lokasi/Site ID',
-        'zona': 'Zona',
+        'kabupaten_kota': 'Kabupaten/Kota',
+        'perangkat': 'Perangkat',
         'indeks': 'Indeks',
         'masa_waktu': 'Masa Waktu',
         'persentase': 'Persentase',

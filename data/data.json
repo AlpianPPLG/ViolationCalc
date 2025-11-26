@@ -3,132 +3,182 @@
         "timestamp": "2025-11-20 12:34:20",
         "nama_pelanggar": "Alpian",
         "lokasi": "75115",
-        "zona": "Zona 1 (Repeater)",
         "indeks": 0.029,
         "masa_waktu": ">25 bulan",
         "persentase": 1.0,
         "max_point": 7000,
         "hasil": 203.0,
-        "keterangan": "Halo Halo"
+        "keterangan": "Halo Halo",
+        "perangkat": "Perangkat 1 (Repeater)",
+        "kabupaten_kota": "-"
     },
     {
         "timestamp": "2025-11-20 13:11:28",
         "nama_pelanggar": "-",
         "lokasi": "-",
-        "zona": "Zona 1 (Repeater)",
         "indeks": 0.015,
-        "masa_waktu": "13\u00e2\u20ac\u201c24 bulan",
+        "masa_waktu": "13\u00c3\u00a2\u00e2\u201a\u00ac\u00e2\u20ac\u015324 bulan",
         "persentase": 0.67,
         "max_point": 7000,
         "hasil": 70.35,
-        "keterangan": "-"
+        "keterangan": "-",
+        "perangkat": "Perangkat 1 (Repeater)",
+        "kabupaten_kota": "-"
     },
     {
         "timestamp": "2025-11-20 13:17:36",
         "nama_pelanggar": "-",
         "lokasi": "-",
-        "zona": "Zona 3 (HT)",
         "indeks": 0.0015,
-        "masa_waktu": "13\u00e2\u20ac\u201c24 bulan",
+        "masa_waktu": "13\u00c3\u00a2\u00e2\u201a\u00ac\u00e2\u20ac\u015324 bulan",
         "persentase": 0.67,
         "max_point": 9001,
         "hasil": 9.05,
-        "keterangan": "-"
+        "keterangan": "-",
+        "perangkat": "Perangkat 3 (HT)",
+        "kabupaten_kota": "-"
     },
     {
         "timestamp": "2025-11-20 13:19:20",
         "nama_pelanggar": "-",
         "lokasi": "-",
-        "zona": "Zona 3 (HT)",
         "indeks": 0.0012,
         "masa_waktu": ">25 bulan",
         "persentase": 1.0,
         "max_point": 9001,
         "hasil": 10.8,
-        "keterangan": "-"
+        "keterangan": "-",
+        "perangkat": "Perangkat 3 (HT)",
+        "kabupaten_kota": "-"
     },
     {
         "timestamp": "2025-11-20 13:22:06",
         "nama_pelanggar": "-",
         "lokasi": "-",
-        "zona": "Zona 3 (HT)",
         "indeks": 0.0012,
         "masa_waktu": ">25 bulan",
         "persentase": 1.0,
         "max_point": 9001,
         "hasil": 10.8,
-        "keterangan": "-"
+        "keterangan": "-",
+        "perangkat": "Perangkat 3 (HT)",
+        "kabupaten_kota": "-"
     },
     {
         "timestamp": "2025-11-20 13:22:17",
         "nama_pelanggar": "-",
         "lokasi": "-",
-        "zona": "Zona 3 (HT)",
         "indeks": 0.0012,
-        "masa_waktu": "0\u00e2\u20ac\u201c12 bulan",
+        "masa_waktu": "0\u00c3\u00a2\u00e2\u201a\u00ac\u00e2\u20ac\u015312 bulan",
         "persentase": 0.33,
         "max_point": 9001,
         "hasil": 3.56,
-        "keterangan": "-"
+        "keterangan": "-",
+        "perangkat": "Perangkat 3 (HT)",
+        "kabupaten_kota": "-"
     },
     {
         "timestamp": "2025-11-20 13:22:56",
         "nama_pelanggar": "-",
         "lokasi": "-",
-        "zona": "Zona 3 (HT)",
         "indeks": 0.0012,
         "masa_waktu": ">25 bulan",
         "persentase": 1.0,
         "max_point": 9001,
         "hasil": 10.8,
-        "keterangan": "-"
+        "keterangan": "-",
+        "perangkat": "Perangkat 3 (HT)",
+        "kabupaten_kota": "-"
     },
     {
         "timestamp": "2025-11-20 13:23:08",
         "nama_pelanggar": "-",
         "lokasi": "-",
-        "zona": "Zona 3 (HT)",
         "indeks": 0.0012,
         "masa_waktu": ">25 bulan",
         "persentase": 1.0,
         "max_point": 9001,
         "hasil": 10.8,
-        "keterangan": "-"
+        "keterangan": "-",
+        "perangkat": "Perangkat 3 (HT)",
+        "kabupaten_kota": "-"
     },
     {
         "timestamp": "2025-11-20 13:24:06",
         "nama_pelanggar": "-",
         "lokasi": "-",
-        "zona": "Zona 3 (HT)",
         "indeks": 0.0012,
         "masa_waktu": ">25 bulan",
         "persentase": 1.0,
         "max_point": 9001,
         "hasil": 10.8,
-        "keterangan": "-"
+        "keterangan": "-",
+        "perangkat": "Perangkat 3 (HT)",
+        "kabupaten_kota": "-"
     },
     {
         "timestamp": "2025-11-20 13:24:12",
         "nama_pelanggar": "-",
         "lokasi": "-",
-        "zona": "Zona 3 (HT)",
         "indeks": 0.0012,
         "masa_waktu": ">25 bulan",
         "persentase": 1.0,
         "max_point": 9001,
         "hasil": 10.8,
-        "keterangan": "-"
+        "keterangan": "-",
+        "perangkat": "Perangkat 3 (HT)",
+        "kabupaten_kota": "-"
     },
     {
         "timestamp": "2025-11-20 13:24:57",
         "nama_pelanggar": "-",
         "lokasi": "-",
-        "zona": "Zona 3 (HT)",
         "indeks": 0.0012,
         "masa_waktu": ">25 bulan",
         "persentase": 1.0,
         "max_point": 9001,
         "hasil": 10.8,
-        "keterangan": "-"
+        "keterangan": "-",
+        "perangkat": "Perangkat 3 (HT)",
+        "kabupaten_kota": "-"
+    },
+    {
+        "timestamp": "2025-11-26 08:35:28",
+        "nama_pelanggar": "Fulan",
+        "lokasi": "Indonesia, Samarinda",
+        "indeks": 0.015,
+        "masa_waktu": "13\u00c3\u00a2\u00e2\u201a\u00ac\u00e2\u20ac\u015324 bulan",
+        "persentase": 0.67,
+        "max_point": 9001,
+        "hasil": 90.46,
+        "keterangan": "PT Pama",
+        "perangkat": "Perangkat 1 (Repeater)",
+        "kabupaten_kota": "-"
+    },
+    {
+        "timestamp": "2025-11-26 09:14:45",
+        "nama_pelanggar": "Fulanuu",
+        "lokasi": "Samarinda, Kaltim, Indonesia",
+        "kabupaten_kota": "Kota Samarinda",
+        "perangkat": "Perangkat 1 (Repeater)",
+        "indeks": "0.015, 0.022, 0.029",
+        "masa_waktu": "0\u00e2\u20ac\u201c12 bulan",
+        "persentase": 0.33,
+        "max_point": 9001,
+        "hasil": 196.04,
+        "keterangan": "Testtt"
+    },
+    {
+        "timestamp": "2025-11-26 09:18:47",
+        "nama_pelanggar": "Fulanuu",
+        "lokasi": "Samarinda, Kaaltim, Indoo",
+        "kabupaten_kota": "Kota Samarinda",
+        "perangkat": "Perangkat 2 (Base Station)",
+        "indeks": "0.01, 0.014, 0.019",
+        "masa_waktu": "0\u00e2\u20ac\u201c12 bulan",
+        "persentase": 0.33,
+        "max_point": 9001,
+        "hasil": 127.72,
+        "keterangan": "Testt"
     }
 ]

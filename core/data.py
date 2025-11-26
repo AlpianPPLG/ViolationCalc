@@ -15,10 +15,23 @@ def load_config():
         # Default values if config file doesn't exist or is invalid
         return {
             "max_point": 7000,
+            "auto_select_all_indices": True,
+            "kabupaten_kota": [
+                "Kabupaten Berau",
+                "Kabupaten Kutai Barat",
+                "Kabupaten Kutai Kartanegara",
+                "Kabupaten Kutai Timur",
+                "Kabupaten Mahakam Ulu",
+                "Kabupaten Paser",
+                "Kabupaten Penajam Paser Utara",
+                "Kota Balikpapan",
+                "Kota Bontang",
+                "Kota Samarinda"
+            ],
             "zones": {
-                "Zona 1 (Repeater)": [0.015, 0.022, 0.029],
-                "Zona 2 (Base Station)": [0.010, 0.014, 0.019],
-                "Zona 3 (HT)": [0.0009, 0.0012, 0.0015]
+                "Perangkat 1 (Repeater)": [0.015, 0.022, 0.029],
+                "Perangkat 2 (Base Station)": [0.010, 0.014, 0.019],
+                "Perangkat 3 (HT)": [0.0009, 0.0012, 0.0015]
             },
             "time_periods": {
                 "0–12 bulan": 0.33,
@@ -39,12 +52,16 @@ _config = load_config()
 ZONES = _config["zones"]
 TIME_PERIODS = _config["time_periods"]
 MAX_POINT = _config["max_point"]
+KABUPATEN_KOTA = _config.get("kabupaten_kota", [])
+AUTO_SELECT_ALL_INDICES = _config.get("auto_select_all_indices", True)
 
 def reload_config():
     """Reload configuration from file"""
-    global ZONES, TIME_PERIODS, MAX_POINT, _config
+    global ZONES, TIME_PERIODS, MAX_POINT, KABUPATEN_KOTA, AUTO_SELECT_ALL_INDICES, _config
     _config = load_config()
     ZONES = _config["zones"]
     TIME_PERIODS = _config["time_periods"]
     MAX_POINT = _config["max_point"]
+    KABUPATEN_KOTA = _config.get("kabupaten_kota", [])
+    AUTO_SELECT_ALL_INDICES = _config.get("auto_select_all_indices", True)
 

@@ -65,11 +65,11 @@ def create_sample_data():
 
     # Sample data
     sample_data = []
-    zones = ["Zona 1 (Repeater)", "Zona 2 (Base Station)", "Zona 3 (HT)"]
+    zones = ["Perangkat 1 (Repeater)", "Perangkat 2 (Base Station)", "Perangkat 3 (HT)"]
     indices = {
-        "Zona 1 (Repeater)": [0.015, 0.022, 0.029],
-        "Zona 2 (Base Station)": [0.010, 0.014, 0.019],
-        "Zona 3 (HT)": [0.0009, 0.0012, 0.0015]
+        "Perangkat 1 (Repeater)": [0.015, 0.022, 0.029],
+        "Perangkat 2 (Base Station)": [0.010, 0.014, 0.019],
+        "Perangkat 3 (HT)": [0.0009, 0.0012, 0.0015]
     }
     time_periods = ["0–12 bulan", "13–24 bulan", ">25 bulan"]
     percentages = [0.33, 0.67, 1.00]
@@ -79,8 +79,8 @@ def create_sample_data():
 
     # Generate 10 sample entries
     for i in range(10):
-        zona = zones[i % len(zones)]
-        indeks = indices[zona][i % len(indices[zona])]
+        perangkat = zones[i % len(zones)]
+        indeks = indices[perangkat][i % len(indices[perangkat])]
         time_idx = i % len(time_periods)
         time_period = time_periods[time_idx]
         percentage = percentages[time_idx]
@@ -94,7 +94,7 @@ def create_sample_data():
             "timestamp": timestamp,
             "nama_pelanggar": names[i % len(names)],
             "lokasi": locations[i % len(locations)],
-            "zona": zona,
+            "perangkat": perangkat,
             "indeks": indeks,
             "masa_waktu": time_period,
             "persentase": percentage,

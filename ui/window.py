@@ -5,7 +5,7 @@ from ttkbootstrap.constants import *
 from ttkbootstrap.scrolled import ScrolledFrame
 import os
 from datetime import datetime
-from core.data import ZONES, TIME_PERIODS, MAX_POINT, reload_config, load_config, save_config
+from core.data import ZONES, TIME_PERIODS, MAX_POINT, KABUPATEN_KOTA, AUTO_SELECT_ALL_INDICES, reload_config, load_config, save_config
 from core.calculator import hitung_pelanggaran
 from core.export import export_to_excel, load_history_data, save_history_data
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
@@ -19,10 +19,12 @@ class MainWindow(ttk.Window):
         self.geometry("1000x700")
 
         # Variables
+        self.selected_kabupaten = tk.StringVar()
         self.selected_zone = tk.StringVar()
         self.selected_index = tk.DoubleVar()
         self.selected_time = tk.StringVar()
         self.result_var = tk.StringVar(value="Hasil: -")
+        self.auto_select_enabled = tk.BooleanVar(value=AUTO_SELECT_ALL_INDICES)
 
         # Metadata variables
         self.nama_pelanggar = tk.StringVar()
@@ -134,8 +136,18 @@ class MainWindow(ttk.Window):
         input_frame = ttk.Labelframe(content, text="🔢 Data Perhitungan", padding=15)
         input_frame.pack(fill=X, pady=10)
 
+        # Kabupaten/Kota Selection
+        ttk.Label(input_frame, text="Pilih Kabupaten/Kota").pack(anchor=W, pady=(0, 5))
+        self.kabupaten_combo = ttk.Combobox(
+            input_frame,
+            textvariable=self.selected_kabupaten,
+            values=KABUPATEN_KOTA,
+            state="readonly"
+        )
+        self.kabupaten_combo.pack(fill=X, pady=(0, 15))
+
         # Zone Selection
-        ttk.Label(input_frame, text="Pilih Zona").pack(anchor=W, pady=(0, 5))
+        ttk.Label(input_frame, text="Pilih Perangkat").pack(anchor=W, pady=(0, 5))
         self.zone_combo = ttk.Combobox(
             input_frame,
             textvariable=self.selected_zone,
@@ -251,7 +263,7 @@ class MainWindow(ttk.Window):
         hsb = ttk.Scrollbar(tree_frame, orient="horizontal")
 
         # Create Treeview
-        columns = ("timestamp", "nama", "lokasi", "zona", "indeks", "waktu", "hasil", "keterangan")
+        columns = ("timestamp", "nama", "lokasi", "kabupaten", "perangkat", "indeks", "waktu", "hasil", "keterangan")
         self.history_tree = ttk.Treeview(
             tree_frame,
             columns=columns,
@@ -269,7 +281,8 @@ class MainWindow(ttk.Window):
         self.history_tree.column("timestamp", width=150, minwidth=100)
         self.history_tree.column("nama", width=150, minwidth=100)
         self.history_tree.column("lokasi", width=120, minwidth=100)
-        self.history_tree.column("zona", width=150, minwidth=100)
+        self.history_tree.column("kabupaten", width=180, minwidth=150)
+        self.history_tree.column("perangkat", width=150, minwidth=100)
         self.history_tree.column("indeks", width=80, minwidth=60)
         self.history_tree.column("waktu", width=120, minwidth=80)
         self.history_tree.column("hasil", width=100, minwidth=80)
@@ -280,7 +293,8 @@ class MainWindow(ttk.Window):
         self.history_tree.heading("timestamp", text="Tanggal & Waktu", command=lambda: self.sort_column("timestamp", False))
         self.history_tree.heading("nama", text="Nama Pelanggar")
         self.history_tree.heading("lokasi", text="Lokasi/Site ID")
-        self.history_tree.heading("zona", text="Zona")
+        self.history_tree.heading("kabupaten", text="Kabupaten/Kota")
+        self.history_tree.heading("perangkat", text="Perangkat")
         self.history_tree.heading("indeks", text="Indeks")
         self.history_tree.heading("waktu", text="Masa Waktu")
         self.history_tree.heading("hasil", text="Poin", command=lambda: self.sort_column("hasil", False))
@@ -337,12 +351,12 @@ class MainWindow(ttk.Window):
         charts_frame = ttk.Frame(dashboard_frame)
         charts_frame.pack(fill=BOTH, expand=YES, pady=10)
 
-        # Left chart - Zona distribution
-        left_frame = ttk.Labelframe(charts_frame, text="📊 Distribusi per Zona", padding=10)
+        # Left chart - Perangkat distribution
+        left_frame = ttk.Labelframe(charts_frame, text="📊 Distribusi per Perangkat", padding=10)
         left_frame.pack(side=LEFT, fill=BOTH, expand=YES, padx=(0, 5))
 
-        self.zona_chart_frame = ttk.Frame(left_frame)
-        self.zona_chart_frame.pack(fill=BOTH, expand=YES)
+        self.perangkat_chart_frame = ttk.Frame(left_frame)
+        self.perangkat_chart_frame.pack(fill=BOTH, expand=YES)
 
         # Right chart - Time period distribution
         right_frame = ttk.Labelframe(charts_frame, text="⏱️ Distribusi Masa Waktu", padding=10)
@@ -395,7 +409,7 @@ class MainWindow(ttk.Window):
         max_point_spinbox.pack(anchor=W, pady=5)
 
         # Zones Management
-        zones_frame = ttk.Labelframe(settings_frame, text="🗺️ Manajemen Zona", padding=15)
+        zones_frame = ttk.Labelframe(settings_frame, text="🗺️ Manajemen Perangkat", padding=15)
         zones_frame.pack(fill=X, pady=10)
 
         # Zone list
@@ -405,7 +419,7 @@ class MainWindow(ttk.Window):
 
         zones_info = ttk.Label(
             zones_frame,
-            text="Format: Nama Zona: [indeks1, indeks2, indeks3]",
+            text="Format: Nama Perangkat: [indeks1, indeks2, indeks3]",
             font=("Helvetica", 8),
             bootstyle="secondary"
         )
@@ -426,6 +440,27 @@ class MainWindow(ttk.Window):
             bootstyle="secondary"
         )
         time_info.pack(anchor=W, pady=(5, 0))
+
+        # Auto-Select All Indices Setting
+        autoselect_frame = ttk.Labelframe(settings_frame, text="🎛️ Pengaturan Auto-Select Semua Indeks", padding=15)
+        autoselect_frame.pack(fill=X, pady=10)
+
+        self.auto_select_checkbox = ttk.Checkbutton(
+            autoselect_frame,
+            text="Aktifkan auto-select SEMUA indeks (menghitung semua sekaligus)",
+            variable=self.auto_select_enabled,
+            bootstyle="success-round-toggle"
+        )
+        self.auto_select_checkbox.pack(anchor=W, pady=5)
+
+        autoselect_info = ttk.Label(
+            autoselect_frame,
+            text="Jika diaktifkan, opsi 'Semua Indeks' akan otomatis terpilih dan menghitung SEMUA indeks sekaligus.\nContoh: Perangkat 1 akan menghitung 0.015 + 0.022 + 0.029 = Total Poin",
+            font=("Helvetica", 8),
+            bootstyle="secondary",
+            justify=LEFT
+        )
+        autoselect_info.pack(anchor=W, pady=(5, 0))
 
         # Action buttons
         btn_frame = ttk.Frame(settings_frame)
@@ -533,7 +568,7 @@ class MainWindow(ttk.Window):
    • Nama Pelanggar
    • Lokasi/Site ID
    • Keterangan Tambahan
-3. Pilih Zona dari dropdown
+3. Pilih Perangkat dari dropdown
 4. Pilih Indeks (muncul otomatis)
 5. Pilih Masa Waktu
 6. Klik tombol "🧮 Hitung"
@@ -570,7 +605,7 @@ class MainWindow(ttk.Window):
    • Rata-rata Poin
    • Poin Tertinggi
 3. Analisa grafik:
-   • Pie Chart: Distribusi per zona
+   • Pie Chart: Distribusi per perangkat
    • Bar Chart: Distribusi per masa waktu
 4. Klik "🔄 Refresh Dashboard" untuk update data
         """
@@ -583,8 +618,8 @@ class MainWindow(ttk.Window):
         guide4 = """
 1. Buka tab "⚙️ Pengaturan"
 2. Ubah Max Point dengan spinbox
-3. Edit Zona & Indeks di text area:
-   Format: Nama Zona: [indeks1, indeks2, indeks3]
+3. Edit Perangkat & Indeks di text area:
+   Format: Nama Perangkat: [indeks1, indeks2, indeks3]
 4. Edit Masa Waktu & Persentase:
    Format: Nama Periode: persentase
 5. Klik "💾 Simpan Pengaturan"
@@ -704,7 +739,7 @@ Fitur Utama:
 • Manajemen Riwayat dengan Pencarian
 • Dashboard Visualisasi (Charts & Statistik)
 • Export ke Excel dengan Format Rapi
-• Pengaturan Fleksibel (Zona, Indeks, Max Point)
+• Pengaturan Fleksibel (Perangkat, Indeks, Max Point)
 • Dark Theme Modern UI
         """
         ttk.Label(desc_frame, text=description, font=("Helvetica", 10), justify=LEFT).pack()
@@ -795,14 +830,24 @@ Penggunaan untuk keperluan komersial memerlukan izin tertulis.
         zone = self.selected_zone.get()
         if zone in ZONES:
             indices = ZONES[zone]
-            self.index_combo['values'] = indices
-            self.index_combo['state'] = 'readonly'
-            self.index_combo.set('')
+
+            # Add "Semua Indeks" option if auto-select enabled
+            if self.auto_select_enabled.get():
+                # Create display values with "Semua Indeks" option
+                display_values = ["Semua Indeks"] + indices
+                self.index_combo['values'] = display_values
+                self.index_combo['state'] = 'readonly'
+                # Auto-select "Semua Indeks"
+                self.index_combo.set("Semua Indeks")
+            else:
+                self.index_combo['values'] = indices
+                self.index_combo['state'] = 'readonly'
+                self.index_combo.set('')
 
     def calculate(self):
         # Validation
         if not self.selected_zone.get():
-            messagebox.showwarning("Peringatan", "Silakan pilih Zona terlebih dahulu!")
+            messagebox.showwarning("Peringatan", "Silakan pilih Perangkat terlebih dahulu!")
             return
 
         if not self.index_combo.get():
@@ -815,31 +860,61 @@ Penggunaan untuk keperluan komersial memerlukan izin tertulis.
 
         try:
             # Get values
-            indeks = float(self.index_combo.get())
+            selected_index = self.index_combo.get()
             waktu_str = self.selected_time.get()
             persentase = TIME_PERIODS[waktu_str]
+            zone = self.selected_zone.get()
 
-            # Calculate
-            hasil = hitung_pelanggaran(indeks, persentase, MAX_POINT)
+            # Check if "Semua Indeks" is selected
+            if selected_index == "Semua Indeks":
+                # Calculate for all indices
+                indices = ZONES[zone]
+                total_hasil = 0
+                hasil_detail = []
 
-            # Update UI
-            self.result_var.set(f"{hasil:,.2f} Poin")
+                for idx in indices:
+                    hasil_per_indeks = hitung_pelanggaran(idx, persentase, MAX_POINT)
+                    total_hasil += hasil_per_indeks
+                    hasil_detail.append(f"  • Indeks {idx}: {hasil_per_indeks:,.2f} poin")
 
-            # Save Data
-            self.save_data(indeks, waktu_str, persentase, hasil)
+                # Update UI with total
+                self.result_var.set(f"{total_hasil:,.2f} Poin (Total)")
 
-            # Show success message
-            messagebox.showinfo("Sukses", f"Perhitungan berhasil!\nPoin Pelanggaran: {hasil:,.2f}")
+                # Save Data with all indices
+                indeks_str = ", ".join([str(i) for i in indices])
+                self.save_data(indeks_str, waktu_str, persentase, total_hasil)
 
-        except ValueError:
-            messagebox.showerror("Error", "Terjadi kesalahan dalam konversi data.")
+                # Show success message with details
+                detail_text = "\n".join(hasil_detail)
+                messagebox.showinfo("Sukses",
+                    f"Perhitungan berhasil untuk SEMUA indeks!\n\n{detail_text}\n\n"
+                    f"TOTAL POIN: {total_hasil:,.2f}")
+            else:
+                # Single index calculation (original behavior)
+                indeks = float(selected_index)
+
+                # Calculate
+                hasil = hitung_pelanggaran(indeks, persentase, MAX_POINT)
+
+                # Update UI
+                self.result_var.set(f"{hasil:,.2f} Poin")
+
+                # Save Data
+                self.save_data(indeks, waktu_str, persentase, hasil)
+
+                # Show success message
+                messagebox.showinfo("Sukses", f"Perhitungan berhasil!\nPoin Pelanggaran: {hasil:,.2f}")
+
+        except ValueError as e:
+            messagebox.showerror("Error", f"Terjadi kesalahan dalam konversi data: {str(e)}")
 
     def save_data(self, indeks, waktu, persentase, hasil):
         data_entry = {
             "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             "nama_pelanggar": self.nama_pelanggar.get() or "-",
             "lokasi": self.lokasi.get() or "-",
-            "zona": self.selected_zone.get(),
+            "kabupaten_kota": self.selected_kabupaten.get() or "-",
+            "perangkat": self.selected_zone.get(),
             "indeks": indeks,
             "masa_waktu": waktu,
             "persentase": persentase,
@@ -853,6 +928,7 @@ Penggunaan untuk keperluan komersial memerlukan izin tertulis.
         save_history_data(existing_data)
 
     def reset_form(self):
+        self.selected_kabupaten.set("")
         self.selected_zone.set("")
         self.index_combo.set("")
         self.index_combo['state'] = 'disabled'
@@ -881,7 +957,8 @@ Penggunaan untuk keperluan komersial memerlukan izin tertulis.
                     entry.get("timestamp", "-"),
                     entry.get("nama_pelanggar", "-"),
                     entry.get("lokasi", "-"),
-                    entry.get("zona", "-"),
+                    entry.get("kabupaten_kota", "-"),
+                    entry.get("perangkat", "-"),
                     entry.get("indeks", "-"),
                     entry.get("masa_waktu", "-"),
                     f"{entry.get('hasil', 0):,.2f}",
@@ -910,7 +987,8 @@ Penggunaan untuk keperluan komersial memerlukan izin tertulis.
             if query in str(entry.get("timestamp", "")).lower() or \
                query in str(entry.get("nama_pelanggar", "")).lower() or \
                query in str(entry.get("lokasi", "")).lower() or \
-               query in str(entry.get("zona", "")).lower() or \
+               query in str(entry.get("kabupaten_kota", "")).lower() or \
+               query in str(entry.get("perangkat", "")).lower() or \
                query in str(entry.get("keterangan", "")).lower():
 
                 self.history_tree.insert(
@@ -921,7 +999,8 @@ Penggunaan untuk keperluan komersial memerlukan izin tertulis.
                         entry.get("timestamp", "-"),
                         entry.get("nama_pelanggar", "-"),
                         entry.get("lokasi", "-"),
-                        entry.get("zona", "-"),
+                        entry.get("kabupaten_kota", "-"),
+                        entry.get("perangkat", "-"),
                         entry.get("indeks", "-"),
                         entry.get("masa_waktu", "-"),
                         f"{entry.get('hasil', 0):,.2f}",
@@ -956,7 +1035,8 @@ Penggunaan untuk keperluan komersial memerlukan izin tertulis.
                     entry.get("timestamp", "-"),
                     entry.get("nama_pelanggar", "-"),
                     entry.get("lokasi", "-"),
-                    entry.get("zona", "-"),
+                    entry.get("kabupaten_kota", "-"),
+                    entry.get("perangkat", "-"),
                     entry.get("indeks", "-"),
                     entry.get("masa_waktu", "-"),
                     f"{entry.get('hasil', 0):,.2f}",
@@ -1041,20 +1121,20 @@ Penggunaan untuk keperluan komersial memerlukan izin tertulis.
         self.max_card.value_label.config(text=f"{max_val:,.1f}")
 
         # Create charts
-        self.create_zona_chart(data)
+        self.create_perangkat_chart(data)
         self.create_time_chart(data)
 
-    def create_zona_chart(self, data):
-        """Create pie chart for zona distribution"""
+    def create_perangkat_chart(self, data):
+        """Create pie chart for perangkat distribution"""
         # Clear previous chart
-        for widget in self.zona_chart_frame.winfo_children():
+        for widget in self.perangkat_chart_frame.winfo_children():
             widget.destroy()
 
-        # Count zona occurrences
-        zona_counts = Counter([entry.get("zona", "Unknown") for entry in data])
+        # Count perangkat occurrences
+        perangkat_counts = Counter([entry.get("perangkat", "Unknown") for entry in data])
 
-        if not zona_counts:
-            ttk.Label(self.zona_chart_frame, text="Tidak ada data").pack()
+        if not perangkat_counts:
+            ttk.Label(self.perangkat_chart_frame, text="Tidak ada data").pack()
             return
 
         # Create figure
@@ -1064,10 +1144,10 @@ Penggunaan untuk keperluan komersial memerlukan izin tertulis.
         colors = ['#3498db', '#2ecc71', '#f39c12', '#e74c3c', '#9b59b6']
 
         wedges, texts, autotexts = ax.pie(
-            list(zona_counts.values()),
-            labels=list(zona_counts.keys()),
+            list(perangkat_counts.values()),
+            labels=list(perangkat_counts.keys()),
             autopct='%1.1f%%',
-            colors=colors[:len(zona_counts)],
+            colors=colors[:len(perangkat_counts)],
             textprops={'color': 'white', 'fontsize': 9}
         )
 
@@ -1075,7 +1155,7 @@ Penggunaan untuk keperluan komersial memerlukan izin tertulis.
         fig.patch.set_facecolor('#222')
 
         # Embed in tkinter
-        canvas = FigureCanvasTkAgg(fig, self.zona_chart_frame)
+        canvas = FigureCanvasTkAgg(fig, self.perangkat_chart_frame)
         canvas.draw()
         canvas.get_tk_widget().pack(fill=BOTH, expand=YES)
 
@@ -1169,6 +1249,9 @@ Penggunaan untuk keperluan komersial memerlukan izin tertulis.
 
             config["time_periods"] = new_time_periods
 
+            # Update auto-select setting
+            config["auto_select_all_indices"] = self.auto_select_enabled.get()
+
             # Save to file
             save_config(config)
 
@@ -1187,10 +1270,23 @@ Penggunaan untuk keperluan komersial memerlukan izin tertulis.
 
         default_config = {
             "max_point": 7000,
+            "auto_select_all_indices": True,
+            "kabupaten_kota": [
+                "Kabupaten Berau",
+                "Kabupaten Kutai Barat",
+                "Kabupaten Kutai Kartanegara",
+                "Kabupaten Kutai Timur",
+                "Kabupaten Mahakam Ulu",
+                "Kabupaten Paser",
+                "Kabupaten Penajam Paser Utara",
+                "Kota Balikpapan",
+                "Kota Bontang",
+                "Kota Samarinda"
+            ],
             "zones": {
-                "Zona 1 (Repeater)": [0.015, 0.022, 0.029],
-                "Zona 2 (Base Station)": [0.010, 0.014, 0.019],
-                "Zona 3 (HT)": [0.0009, 0.0012, 0.0015]
+                "Perangkat 1 (Repeater)": [0.015, 0.022, 0.029],
+                "Perangkat 2 (Base Station)": [0.010, 0.014, 0.019],
+                "Perangkat 3 (HT)": [0.0009, 0.0012, 0.0015]
             },
             "time_periods": {
                 "0–12 bulan": 0.33,
@@ -1204,6 +1300,7 @@ Penggunaan untuk keperluan komersial memerlukan izin tertulis.
 
         # Update UI
         self.max_point_var.set(default_config["max_point"])
+        self.auto_select_enabled.set(default_config["auto_select_all_indices"])
         self.load_zones_to_text()
         self.load_time_periods_to_text()
 
